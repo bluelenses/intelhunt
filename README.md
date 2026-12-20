@@ -32,7 +32,7 @@ A coordinator ties the stages together and keeps a record of every step. See [do
 ## Try it
 
 ```bash
-git clone https://github.com/<your-username>/intelhunt.git
+git clone https://github.com/bluelenses/intelhunt.git
 cd intelhunt
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"

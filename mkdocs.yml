@@ -1,6 +1,6 @@
 site_name: IntelHunt
 site_description: Turn threat advisories into reviewed, evidence-linked hunting packages
-repo_url: https://github.com/<your-username>/intelhunt
+repo_url: https://github.com/bluelenses/intelhunt
 theme:
   name: material
 nav:
