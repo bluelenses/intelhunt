@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://intelhunt.dev/schemas/evidence.schema.json",
+  "title": "Evidence",
+  "description": "A pointer from an agent claim back to the data that supports it.",
+  "type": "object",
+  "required": ["source", "line", "excerpt"],
+  "properties": {
+    "source": { "type": "string" },
+    "line": { "type": "integer", "minimum": 1 },
+    "excerpt": { "type": "string" }
+  }
+}

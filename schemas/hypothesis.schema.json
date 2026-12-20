@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://intelhunt.dev/schemas/hypothesis.schema.json",
+  "title": "Hypothesis",
+  "description": "A testable hunting hypothesis derived from threat intelligence.",
+  "type": "object",
+  "required": ["statement", "techniques", "log_sources", "sigma_rule", "requires_human_review"],
+  "properties": {
+    "statement": { "type": "string", "minLength": 1 },
+    "techniques": { "type": "array", "items": { "type": "string", "pattern": "^T\\d{4}(\\.\\d{3})?$" } },
+    "log_sources": { "type": "array", "items": { "type": "string" } },
+    "sigma_rule": { "type": "string" },
+    "requires_human_review": { "type": "boolean" }
+  }
+}

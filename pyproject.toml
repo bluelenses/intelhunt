@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "intelhunt"
+version = "0.1.0"
+description = "Turn threat advisories into reviewed, evidence-linked hunting packages with guard-railed AI agents."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Mano" }]
+requires-python = ">=3.10"
+dependencies = []
+keywords = ["security", "threat-intelligence", "threat-hunting", "ai-agents", "mitre-attack", "sigma", "soc"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Topic :: Security",
+  "Development Status :: 2 - Pre-Alpha",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "jsonschema>=4", "pyyaml>=6", "ruff>=0.6"]
+docs = ["mkdocs>=1.6", "mkdocs-material>=9"]
+
+[project.scripts]
+intelhunt = "intelhunt.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["intelhunt*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "evaluations"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"

@@ -1,0 +1,12 @@
+site_name: IntelHunt
+site_description: Turn threat advisories into reviewed, evidence-linked hunting packages
+repo_url: https://github.com/<your-username>/intelhunt
+theme:
+  name: material
+nav:
+  - Home: index.md
+  - Why this exists: problem-statement.md
+  - Architecture: architecture.md
+  - Guardrails: guardrails.md
+  - Metrics: metrics.md
+  - Roadmap: roadmap.md

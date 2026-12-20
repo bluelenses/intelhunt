@@ -1,0 +1,22 @@
+[
+  {
+    "id": "syn-001",
+    "text": "Actors sent spearphishing emails, then ran powershell -enc to download a payload with certutil.",
+    "expected": ["T1566", "T1059.001", "T1105"]
+  },
+  {
+    "id": "syn-002",
+    "text": "The group dumped LSASS with Mimikatz and moved laterally using PsExec before deleting shadow copies with vssadmin.",
+    "expected": ["T1003.001", "T1021.002", "T1490"]
+  },
+  {
+    "id": "syn-003",
+    "text": "Initial access came through stolen credentials on the VPN. AnyDesk was installed for persistence and data was exfiltrated with Rclone.",
+    "expected": ["T1078", "T1133", "T1219", "T1567.002"]
+  },
+  {
+    "id": "syn-004",
+    "text": "A scheduled task created with schtasks launched the ransomware, which encrypted files across file shares.",
+    "expected": ["T1053.005", "T1486"]
+  }
+]

@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://intelhunt.dev/schemas/intel_report.schema.json",
+  "title": "IntelReport",
+  "description": "Output of the Threat Intelligence agent.",
+  "type": "object",
+  "required": ["title", "source", "source_sha256", "generated_at", "agent", "agent_version",
+               "indicators", "techniques", "hypothesis", "autonomy_level", "requires_human_review"],
+  "properties": {
+    "title": { "type": "string" },
+    "source": { "type": "string" },
+    "source_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "generated_at": { "type": "string" },
+    "agent": { "type": "string" },
+    "agent_version": { "type": "string" },
+    "autonomy_level": { "type": "integer", "minimum": 0, "maximum": 4 },
+    "requires_human_review": { "type": "boolean" },
+    "indicators": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type", "value", "evidence"],
+        "properties": {
+          "type": { "enum": ["cve", "url", "sha256", "sha1", "md5", "ipv4", "domain"] },
+          "value": { "type": "string" },
+          "evidence": { "type": "array", "minItems": 1, "items": { "$ref": "evidence.schema.json" } }
+        }
+      }
+    },
+    "techniques": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["technique_id", "name", "tactic", "evidence"],
+        "properties": {
+          "technique_id": { "type": "string", "pattern": "^T\\d{4}(\\.\\d{3})?$" },
+          "name": { "type": "string" },
+          "tactic": { "type": "string" },
+          "evidence": { "type": "array", "minItems": 1, "items": { "$ref": "evidence.schema.json" } }
+        }
+      }
+    },
+    "hypothesis": { "$ref": "hypothesis.schema.json" }
+  }
+}
