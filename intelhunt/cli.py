@@ -10,6 +10,20 @@ from pathlib import Path
 from intelhunt import __version__
 from intelhunt.agents.threat_intel import ThreatIntelAgent
 from intelhunt.governance import AuditLog
+from intelhunt.render import to_markdown
+
+
+def _summary(report, written: list[str]) -> str:
+    lines = [
+        f"Advisory:   {report.title}",
+        f"Indicators: {len(report.indicators)} ({', '.join(sorted({i.type for i in report.indicators}))})",
+        f"Techniques: {len(report.techniques)} ATT&CK techniques, each with a source citation",
+        f"Log sources: {len(report.hypothesis.log_sources)} recommended",
+        "Top TTPs:   " + ", ".join(f"{t.technique_id} {t.name.split(':')[-1].strip()}" for t in report.techniques[:3]),
+        "Status:     draft, requires analyst review (autonomy level 0)",
+    ]
+    lines += [f"Wrote:      {p}" for p in written]
+    return "\n".join(lines)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -21,6 +35,7 @@ def main(argv: list[str] | None = None) -> int:
     ti.add_argument("advisory", help="Path to an advisory (text or Markdown), or - for stdin")
     ti.add_argument("-o", "--out", help="Write the JSON report to this file")
     ti.add_argument("--sigma", help="Also write the draft Sigma rule to this file")
+    ti.add_argument("--markdown", help="Also write a human-readable Markdown summary to this file")
     ti.add_argument("--audit-log", default="out/audit.jsonl", help="Audit log path (JSON Lines)")
 
     args = parser.parse_args(argv)
@@ -41,6 +56,11 @@ def main(argv: list[str] | None = None) -> int:
         if args.sigma:
             Path(args.sigma).parent.mkdir(parents=True, exist_ok=True)
             Path(args.sigma).write_text(report.hypothesis.sigma_rule, encoding="utf-8")
+        if args.markdown:
+            Path(args.markdown).parent.mkdir(parents=True, exist_ok=True)
+            Path(args.markdown).write_text(to_markdown(report), encoding="utf-8")
+        if args.out:
+            print(_summary(report, [p for p in (args.out, args.sigma, args.markdown) if p]))
         AuditLog(args.audit_log).record(
             agent=report.agent,
             action="generate_intel_report",

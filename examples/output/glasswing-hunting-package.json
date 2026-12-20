@@ -1,0 +1,392 @@
+{
+  "title": "Synthetic Advisory: \"Glasswing\" Ransomware Affiliate Activity",
+  "source": "synthetic-ransomware-advisory.md",
+  "source_sha256": "084f0e4a5e674f4ae408676e69d3797ab9135a29c04b69439793c9d8aa2198d9",
+  "generated_at": "2026-12-20T01:17:04+00:00",
+  "agent": "threat-intel",
+  "agent_version": "0.1.0",
+  "indicators": [
+    {
+      "type": "cve",
+      "value": "CVE-2099-12345",
+      "evidence": [
+        {
+          "source": "synthetic-ransomware-advisory.md",
+          "line": 9,
+          "excerpt": "unpatched VPN appliance (CVE-2099-12345) and, in some cases, through spearphishing emails with a malicious attachment."
+        }
+      ]
+    },
+    {
+      "type": "url",
+      "value": "http://update-glasswing.xyz/payload.bin",
+      "evidence": [
+        {
+          "source": "synthetic-ransomware-advisory.md",
+          "line": 18,
+          "excerpt": "Additional tools are downloaded with `certutil -urlcache` from hxxp://update-glasswing[.]xyz/payload.bin."
+        }
+      ]
+    },
+    {
+      "type": "domain",
+      "value": "update-glasswing.xyz",
+      "evidence": [
+        {
+          "source": "synthetic-ransomware-advisory.md",
+          "line": 18,
+          "excerpt": "Additional tools are downloaded with `certutil -urlcache` from hxxp://update-glasswing[.]xyz/payload.bin."
+        },
+        {
+          "source": "synthetic-ransomware-advisory.md",
+          "line": 31,
+          "excerpt": "| Domain | update-glasswing[.]xyz |"
+        }
+      ]
+    },
+    {
+      "type": "ipv4",
+      "value": "198.51.100.23",
+      "evidence": [
+        {
+          "source": "synthetic-ransomware-advisory.md",
+          "line": 20,
+          "excerpt": "Command and control uses Cobalt Strike beacons to cdn-glasswing[.]top over HTTPS (198.51.100.23 and 203.0.113.77)."
+        },
+        {
+          "source": "synthetic-ransomware-advisory.md",
+          "line": 32,
+          "excerpt": "| IP | 198.51.100.23 |"
+        }
+      ]
+    },
+    {
+      "type": "ipv4",
+      "value": "203.0.113.77",
+      "evidence": [
+        {
+          "source": "synthetic-ransomware-advisory.md",
+          "line": 20,
+          "excerpt": "Command and control uses Cobalt Strike beacons to cdn-glasswing[.]top over HTTPS (198.51.100.23 and 203.0.113.77)."
+        },
+        {
+          "source": "synthetic-ransomware-advisory.md",
+          "line": 33,
+          "excerpt": "| IP | 203.0.113.77 |"
+        }
+      ]
+    },
+    {
+      "type": "domain",
+      "value": "cdn-glasswing.top",
+      "evidence": [
+        {
+          "source": "synthetic-ransomware-advisory.md",
+          "line": 20,
+          "excerpt": "Command and control uses Cobalt Strike beacons to cdn-glasswing[.]top over HTTPS (198.51.100.23 and 203.0.113.77)."
+        },
+        {
+          "source": "synthetic-ransomware-advisory.md",
+          "line": 30,
+          "excerpt": "| Domain | cdn-glasswing[.]top |"
+        }
+      ]
+    },
+    {
+      "type": "sha256",
+      "value": "3f79bb7b435b05321651daefd374cdc681dc06faa65e374e38337b88ca046dea",
+      "evidence": [
+        {
+          "source": "synthetic-ransomware-advisory.md",
+          "line": 28,
+          "excerpt": "| SHA256 | 3f79bb7b435b05321651daefd374cdc681dc06faa65e374e38337b88ca046dea |"
+        }
+      ]
+    },
+    {
+      "type": "md5",
+      "value": "9e107d9d372bb6826bd81d3542a419d6",
+      "evidence": [
+        {
+          "source": "synthetic-ransomware-advisory.md",
+          "line": 29,
+          "excerpt": "| MD5 | 9e107d9d372bb6826bd81d3542a419d6 |"
+        }
+      ]
+    }
+  ],
+  "techniques": [
+    {
+      "technique_id": "T1003.001",
+      "name": "OS Credential Dumping: LSASS Memory",
+      "tactic": "credential-access",
+      "evidence": [
+        {
+          "source": "synthetic-ransomware-advisory.md",
+          "line": 13,
+          "excerpt": "After access, the actors use valid accounts obtained through credential dumping of LSASS memory with Mimikatz."
+        }
+      ]
+    },
+    {
+      "technique_id": "T1018",
+      "name": "Remote System Discovery",
+      "tactic": "discovery",
+      "evidence": [
+        {
+          "source": "synthetic-ransomware-advisory.md",
+          "line": 17,
+          "excerpt": "For discovery the actors use AdFind and Advanced IP Scanner, then move laterally with PsExec and RDP."
+        }
+      ]
+    },
+    {
+      "technique_id": "T1021.001",
+      "name": "Remote Services: Remote Desktop Protocol",
+      "tactic": "lateral-movement",
+      "evidence": [
+        {
+          "source": "synthetic-ransomware-advisory.md",
+          "line": 17,
+          "excerpt": "For discovery the actors use AdFind and Advanced IP Scanner, then move laterally with PsExec and RDP."
+        }
+      ]
+    },
+    {
+      "technique_id": "T1021.002",
+      "name": "Remote Services: SMB/Windows Admin Shares",
+      "tactic": "lateral-movement",
+      "evidence": [
+        {
+          "source": "synthetic-ransomware-advisory.md",
+          "line": 17,
+          "excerpt": "For discovery the actors use AdFind and Advanced IP Scanner, then move laterally with PsExec and RDP."
+        }
+      ]
+    },
+    {
+      "technique_id": "T1053.005",
+      "name": "Scheduled Task/Job: Scheduled Task",
+      "tactic": "persistence",
+      "evidence": [
+        {
+          "source": "synthetic-ransomware-advisory.md",
+          "line": 14,
+          "excerpt": "They run encoded PowerShell commands (`powershell -enc ...`) and create a scheduled task with `schtasks /create`"
+        }
+      ]
+    },
+    {
+      "technique_id": "T1059.001",
+      "name": "Command and Scripting Interpreter: PowerShell",
+      "tactic": "execution",
+      "evidence": [
+        {
+          "source": "synthetic-ransomware-advisory.md",
+          "line": 14,
+          "excerpt": "They run encoded PowerShell commands (`powershell -enc ...`) and create a scheduled task with `schtasks /create`"
+        }
+      ]
+    },
+    {
+      "technique_id": "T1071.001",
+      "name": "Application Layer Protocol: Web Protocols",
+      "tactic": "command-and-control",
+      "evidence": [
+        {
+          "source": "synthetic-ransomware-advisory.md",
+          "line": 20,
+          "excerpt": "Command and control uses Cobalt Strike beacons to cdn-glasswing[.]top over HTTPS (198.51.100.23 and 203.0.113.77)."
+        }
+      ]
+    },
+    {
+      "technique_id": "T1078",
+      "name": "Valid Accounts",
+      "tactic": "defense-evasion",
+      "evidence": [
+        {
+          "source": "synthetic-ransomware-advisory.md",
+          "line": 13,
+          "excerpt": "After access, the actors use valid accounts obtained through credential dumping of LSASS memory with Mimikatz."
+        }
+      ]
+    },
+    {
+      "technique_id": "T1087",
+      "name": "Account Discovery",
+      "tactic": "discovery",
+      "evidence": [
+        {
+          "source": "synthetic-ransomware-advisory.md",
+          "line": 17,
+          "excerpt": "For discovery the actors use AdFind and Advanced IP Scanner, then move laterally with PsExec and RDP."
+        }
+      ]
+    },
+    {
+      "technique_id": "T1105",
+      "name": "Ingress Tool Transfer",
+      "tactic": "command-and-control",
+      "evidence": [
+        {
+          "source": "synthetic-ransomware-advisory.md",
+          "line": 18,
+          "excerpt": "Additional tools are downloaded with `certutil -urlcache` from hxxp://update-glasswing[.]xyz/payload.bin."
+        }
+      ]
+    },
+    {
+      "technique_id": "T1133",
+      "name": "External Remote Services",
+      "tactic": "initial-access",
+      "evidence": [
+        {
+          "source": "synthetic-ransomware-advisory.md",
+          "line": 9,
+          "excerpt": "unpatched VPN appliance (CVE-2099-12345) and, in some cases, through spearphishing emails with a malicious attachment."
+        }
+      ]
+    },
+    {
+      "technique_id": "T1190",
+      "name": "Exploit Public-Facing Application",
+      "tactic": "initial-access",
+      "evidence": [
+        {
+          "source": "synthetic-ransomware-advisory.md",
+          "line": 8,
+          "excerpt": "A fictional ransomware affiliate tracked as \"Glasswing\" gains initial access by exploiting a vulnerability in an"
+        },
+        {
+          "source": "synthetic-ransomware-advisory.md",
+          "line": 9,
+          "excerpt": "unpatched VPN appliance (CVE-2099-12345) and, in some cases, through spearphishing emails with a malicious attachment."
+        }
+      ]
+    },
+    {
+      "technique_id": "T1486",
+      "name": "Data Encrypted for Impact",
+      "tactic": "impact",
+      "evidence": [
+        {
+          "source": "synthetic-ransomware-advisory.md",
+          "line": 1,
+          "excerpt": "# Synthetic Advisory: \"Glasswing\" Ransomware Affiliate Activity"
+        },
+        {
+          "source": "synthetic-ransomware-advisory.md",
+          "line": 8,
+          "excerpt": "A fictional ransomware affiliate tracked as \"Glasswing\" gains initial access by exploiting a vulnerability in an"
+        },
+        {
+          "source": "synthetic-ransomware-advisory.md",
+          "line": 22,
+          "excerpt": "`vssadmin delete shadows /all /quiet` and attempt to disable Defender, then deploy ransomware."
+        }
+      ]
+    },
+    {
+      "technique_id": "T1490",
+      "name": "Inhibit System Recovery",
+      "tactic": "impact",
+      "evidence": [
+        {
+          "source": "synthetic-ransomware-advisory.md",
+          "line": 21,
+          "excerpt": "Before encryption, data is exfiltrated with Rclone to cloud storage. The actors delete shadow copies with"
+        },
+        {
+          "source": "synthetic-ransomware-advisory.md",
+          "line": 22,
+          "excerpt": "`vssadmin delete shadows /all /quiet` and attempt to disable Defender, then deploy ransomware."
+        }
+      ]
+    },
+    {
+      "technique_id": "T1562.001",
+      "name": "Impair Defenses: Disable or Modify Tools",
+      "tactic": "defense-evasion",
+      "evidence": [
+        {
+          "source": "synthetic-ransomware-advisory.md",
+          "line": 22,
+          "excerpt": "`vssadmin delete shadows /all /quiet` and attempt to disable Defender, then deploy ransomware."
+        }
+      ]
+    },
+    {
+      "technique_id": "T1566",
+      "name": "Phishing",
+      "tactic": "initial-access",
+      "evidence": [
+        {
+          "source": "synthetic-ransomware-advisory.md",
+          "line": 9,
+          "excerpt": "unpatched VPN appliance (CVE-2099-12345) and, in some cases, through spearphishing emails with a malicious attachment."
+        }
+      ]
+    },
+    {
+      "technique_id": "T1567.002",
+      "name": "Exfiltration to Cloud Storage",
+      "tactic": "exfiltration",
+      "evidence": [
+        {
+          "source": "synthetic-ransomware-advisory.md",
+          "line": 21,
+          "excerpt": "Before encryption, data is exfiltrated with Rclone to cloud storage. The actors delete shadow copies with"
+        }
+      ]
+    }
+  ],
+  "hypothesis": {
+    "statement": "If the activity described in 'Synthetic Advisory: \"Glasswing\" Ransomware Affiliate Activity' is present in our environment, we expect to observe OS Credential Dumping: LSASS Memory (T1003.001), Remote System Discovery (T1018), Remote Services: Remote Desktop Protocol (T1021.001), Remote Services: SMB/Windows Admin Shares (T1021.002) in Process access (Sysmon EID 10), EDR telemetry, Process creation (Sysmon EID 1 / Windows 4688) within the advisory's reported timeframe.",
+    "techniques": [
+      "T1003.001",
+      "T1018",
+      "T1021.001",
+      "T1021.002",
+      "T1053.005",
+      "T1059.001",
+      "T1071.001",
+      "T1078",
+      "T1087",
+      "T1105",
+      "T1133",
+      "T1190",
+      "T1486",
+      "T1490",
+      "T1562.001",
+      "T1566",
+      "T1567.002"
+    ],
+    "log_sources": [
+      "Process access (Sysmon EID 10)",
+      "EDR telemetry",
+      "Process creation (Sysmon EID 1 / Windows 4688)",
+      "Network flow logs",
+      "Authentication logs (4624 logon type 10)",
+      "Network share access (5140)",
+      "Task Scheduler logs (4698)",
+      "PowerShell script block logs (4104)",
+      "Proxy / firewall logs",
+      "DNS logs",
+      "Authentication logs",
+      "Identity provider sign-in logs",
+      "VPN logs",
+      "Web server logs",
+      "WAF logs",
+      "Vulnerability scan results",
+      "File events (Sysmon EID 11)",
+      "Windows Defender operational logs",
+      "Email gateway logs",
+      "Microsoft 365 / mail audit logs"
+    ],
+    "sigma_rule": "title: 'Hunt - Synthetic Advisory: \"Glasswing\" Ransomware Affiliate Activity'\nid: 50efeecf-9091-bb7e-5b18-15436fb0a13a\nstatus: experimental\ndescription: Draft generated by the IntelHunt Threat Intelligence agent. Requires analyst review.\nauthor: IntelHunt threat-intel agent v0.1.0\ndate: 2026-12-20\ntags:\n    - attack.t1003.001\n    - attack.t1018\n    - attack.t1021.001\n    - attack.t1021.002\n    - attack.t1053.005\n    - attack.t1059.001\n    - attack.t1071.001\n    - attack.t1078\n    - attack.t1087\n    - attack.t1105\n    - attack.t1133\n    - attack.t1190\n    - attack.t1486\n    - attack.t1490\n    - attack.t1562.001\n    - attack.t1566\n    - attack.t1567.002\nlogsource:\n    category: dns\ndetection:\n    selection:\n        query|endswith:\n            - 'cdn-glasswing.top'\n            - 'update-glasswing.xyz'\n    condition: selection\nfalsepositives:\n    - Legitimate administrative activity\nlevel: medium\n",
+    "requires_human_review": true
+  },
+  "autonomy_level": 0,
+  "requires_human_review": true
+}

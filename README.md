@@ -4,6 +4,8 @@
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-green.svg)](LICENSE)
 ![Status: v0.1 preview](https://img.shields.io/badge/status-v0.1%20preview-orange)
+![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)
+[![Good first issues](https://img.shields.io/badge/good%20first%20issues-welcome-brightgreen)](https://github.com/bluelenses/intelhunt/labels/good%20first%20issue)
 
 IntelHunt is a Python toolkit for the slow middle part of threat hunting: getting from "a new advisory just dropped"
 to "here is what we should look for in our logs, and why". It is built from small agents that each do one job, pass
@@ -29,20 +31,42 @@ advisory ──► [ extract ] ──► [ hunt ] ──► [ investigate ] ─�
 
 A coordinator ties the stages together and keeps a record of every step. See [docs/architecture.md](docs/architecture.md).
 
-## Try it
+## 2-minute quickstart
+
+You need Python 3.10 or newer. No API keys, no AI model, no SIEM.
 
 ```bash
-git clone https://github.com/bluelenses/intelhunt.git
-cd intelhunt
+git clone https://github.com/bluelenses/intelhunt.git && cd intelhunt
 python -m venv .venv && source .venv/bin/activate
-pip install -e ".[dev]"
+pip install -e .
 
-intelhunt threat-intel examples/advisories/synthetic-ransomware-advisory.md --sigma out/rule.yml
-pytest
+intelhunt threat-intel examples/advisories/synthetic-ransomware-advisory.md \
+  --out out/package.json --sigma out/rule.yml --markdown out/package.md
 ```
 
-You get a JSON hunting package. Every indicator and technique in it points back to the advisory line it came from,
-and the whole package is flagged for analyst review.
+![IntelHunt demo](docs/assets/demo.gif)
+
+That's it. Open `out/package.md` for the readable version. Point it at any advisory saved as text or Markdown, or
+pipe one in with `-` instead of a file name.
+
+### What you get
+
+From the made-up "Glasswing" advisory in `examples/`, IntelHunt produces
+([see the full output](examples/output/glasswing-hunting-package.md)):
+
+- **8 indicators**: a CVE, domains, a URL, IPs and file hashes, defanged text (`hxxp`, `[.]`) handled
+- **17 ATT&CK techniques**, each citing the advisory line it came from
+- **A hunting hypothesis** and the **log sources** that would show the activity
+- **A draft Sigma rule** ([glasswing-sigma.yml](examples/output/glasswing-sigma.yml)) for an analyst to review
+
+Every output is flagged `requires_human_review: true`, and every run is written to an audit log.
+
+### Run the tests
+
+```bash
+pip install -e ".[dev]"
+pytest
+```
 
 ## What makes it different
 
@@ -73,7 +97,9 @@ extraction and SIEM adapters are on the [roadmap](docs/roadmap.md).
 
 ## Contributing
 
-Issues and pull requests are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md). Report vulnerabilities through
+Issues and pull requests are welcome. New here? Pick one of the
+[good first issues](https://github.com/bluelenses/intelhunt/labels/good%20first%20issue), then read
+[CONTRIBUTING.md](CONTRIBUTING.md). Report vulnerabilities through
 [SECURITY.md](SECURITY.md).
 
 ## Licence
