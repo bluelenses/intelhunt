@@ -10,6 +10,7 @@ from pathlib import Path
 from intelhunt import __version__
 from intelhunt.agents.threat_intel import ThreatIntelAgent
 from intelhunt.governance import AuditLog
+from intelhunt.outputs.spl import to_spl
 from intelhunt.render import to_markdown
 
 
@@ -36,6 +37,7 @@ def main(argv: list[str] | None = None) -> int:
     ti.add_argument("-o", "--out", help="Write the JSON report to this file")
     ti.add_argument("--sigma", help="Also write the draft Sigma rule to this file")
     ti.add_argument("--markdown", help="Also write a human-readable Markdown summary to this file")
+    ti.add_argument("--spl", help="Also write a draft Splunk SPL search to this file")
     ti.add_argument("--audit-log", default="out/audit.jsonl", help="Audit log path (JSON Lines)")
 
     args = parser.parse_args(argv)
@@ -59,8 +61,11 @@ def main(argv: list[str] | None = None) -> int:
         if args.markdown:
             Path(args.markdown).parent.mkdir(parents=True, exist_ok=True)
             Path(args.markdown).write_text(to_markdown(report), encoding="utf-8")
+        if args.spl:
+            Path(args.spl).parent.mkdir(parents=True, exist_ok=True)
+            Path(args.spl).write_text(to_spl(report), encoding="utf-8")
         if args.out:
-            print(_summary(report, [p for p in (args.out, args.sigma, args.markdown) if p]))
+            print(_summary(report, [p for p in (args.out, args.sigma, args.markdown, args.spl) if p]))
         AuditLog(args.audit_log).record(
             agent=report.agent,
             action="generate_intel_report",
