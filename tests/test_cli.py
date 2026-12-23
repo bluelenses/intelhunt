@@ -27,3 +27,24 @@ def test_cli_writes_markdown(tmp_path):
     assert rc == 0
     text = md.read_text()
     assert "## Hypothesis" in text and "T1486" in text and "```yaml" in text
+
+
+def test_cli_writes_spl(tmp_path):
+    spl = tmp_path / "r.spl"
+    rc = main([
+        "threat-intel", str(ROOT / "examples/advisories/synthetic-ransomware-advisory.md"),
+        "--out", str(tmp_path / "r.json"), "--spl", str(spl), "--audit-log", str(tmp_path / "a.jsonl"),
+    ])
+    assert rc == 0
+    text = spl.read_text()
+    assert 'sourcetype=dns query IN ("cdn-glasswing.top", "update-glasswing.xyz")' in text
+    assert '"198.51.100.23"' in text
+
+
+def test_spl_falls_back_to_command_line_hints():
+    from intelhunt.agents.threat_intel import ThreatIntelAgent
+    from intelhunt.outputs.spl import to_spl
+
+    report = ThreatIntelAgent().run("Operators ran vssadmin delete shadows /all /quiet to inhibit recovery.")
+    out = to_spl(report)
+    assert "CommandLine=" in out and "sourcetype=dns" not in out
